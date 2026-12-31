@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>קיפיצולי</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="Hebrew and English website for Kipitzuli (קיפיצולי), a maker of garage door springs. Visitors open an illustrated garage door and watch its springs unwind, estimate the right spring with a calculator, learn how to measure an old one and prepare an order text to copy. A cutout photo presenter explains each section in a speech bubble while scrolling, and a curly dog runs across the screen now and then. Pink ground, black type, red and black spring cones. Business landing page, torsion spring calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@400;700&display=swap">
 <style>
@@ -100,7 +101,7 @@ const EN={
 "מעמידים את הקפיץ. אם הכריכות מולכם עולות לימין, הכריכה ימנית. אם הן עולות לשמאל, היא שמאלית.": "Stand the spring on end. If the coils facing you rise to the right, it is right-wound. If they rise to the left, it is left-wound.",
 "ימנית": "Right",
 "שמאלית": "Left",
-"אני מעדיף את Zoey": "I prefer Zoey",
+"אני מעדיף את זואי": "I prefer Zoey",
 "להציג הסבר על החלק הזה": "Show the explanation for this section",
 "להסתיר את המציג והכלב": "Hide the presenter and the dog",
 "היי, ברוכים הבאים לקיפיצולי. גוללים, ואני מסביר.": "Hi, welcome to Kipitzuli. Scroll, and I will explain.",
@@ -282,14 +283,18 @@ html[dir=ltr] h1{font-size:clamp(54px,7vw,84px)}
 .flip{position:absolute;inset:0}
 #woof{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:80vw;margin:0;padding:10px 18px;background:#fff;color:#1c0a12;border:2px solid #1c0a12;border-radius:16px;font-weight:700;font-size:19px;visibility:hidden}
 #woof::after{content:"";position:absolute;bottom:-10px;left:calc(50% - 8px);width:16px;height:16px;background:#fff;border:solid #1c0a12;border-width:0 2px 2px 0;transform:rotate(45deg)}
-#dog.talk #woof{visibility:visible}
+#dog.talk #woof{visibility:visible}#dog.down #woof{bottom:calc(76% + 14px)}
+#dog .in2,#dog .l,#dog .h{transition:transform .3s ease-out}
+#dog.air .l{transform:rotate(58deg)}#dog.air .fr{transform:rotate(-62deg)}
+#dog.down .in2{transform:translateY(23%)}#dog.down .l{transform:rotate(-78deg) scaleY(.8)}#dog.down .fr{transform:rotate(-84deg)}#dog.down .h{transform:translateY(4%)}
+#dog.down .t{animation:wag .3s infinite alternate ease-in-out}
 html[dir=rtl] #bub{direction:rtl}
 html[dir=ltr] #host{left:auto;right:0;flex-direction:row-reverse}html[dir=ltr] #man img{transform:scaleX(-1)}html[dir=ltr] #man{transform-origin:70% 100%}
 html[dir=ltr] #bub{margin-inline:12px 6px;transform-origin:100% 100%}html[dir=ltr] #bub::before{left:auto;right:-10px;border-width:2px 2px 0 0}
 @media(max-width:600px){#bub{font-size:15px;max-width:none}}
 </style>
 <div id="host"><button id="man" type="button" aria-label="להציג הסבר על החלק הזה"><img src="man.webp" alt="" width="520" height="635"></button><div id="bub" class="off"><p id="say" role="status"></p><button id="bye" type="button" aria-label="להסתיר את המציג והכלב">×</button></div></div>
-<div id="dog" aria-hidden="true"><p id="woof">אני מעדיף את Zoey</p><div class="flip"><div class="in2"><img class="t" src="dog-tail.webp" alt=""><img class="l far p2" style="left:17%" src="dog-leg.webp" alt=""><img class="l far p4" style="left:57%" src="dog-leg.webp" alt=""><img class="b" src="dog-body.webp" alt=""><img class="l" style="left:11%" src="dog-leg.webp" alt=""><img class="l p3" style="left:51%" src="dog-leg.webp" alt=""><img class="h" src="dog-head.webp" alt=""></div></div></div>
+<div id="dog" aria-hidden="true"><p id="woof">אני מעדיף את זואי</p><div class="flip"><div class="in2"><img class="t" src="dog-tail.webp" alt=""><img class="l far p2" style="left:17%" src="dog-leg.webp" alt=""><img class="l far fr p4" style="left:57%" src="dog-leg.webp" alt=""><img class="b" src="dog-body.webp" alt=""><img class="l" style="left:11%" src="dog-leg.webp" alt=""><img class="l fr p3" style="left:51%" src="dog-leg.webp" alt=""><img class="h" src="dog-head.webp" alt=""></div></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),man=$('man'),bub=$('bub'),dog=$('dog'),calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -312,17 +317,30 @@ $('bye').addEventListener('click',()=>{gone=true;$('host').hidden=dog.hidden=tru
 const typing=e=>e.target.matches('textarea,input:not([type=range]):not([type=radio])');
 addEventListener('focusin',e=>{if(!gone&&typing(e))$('host').style.visibility='hidden'});
 addEventListener('focusout',()=>{$('host').style.visibility=''});
+// The dog's appearances, in rotation: the full trick, a run past, the trick again, a run with jumps.
+const tricks=['down','run','down','hops'],flip=dog.querySelector('.flip'),wait=ms=>new Promise(ok=>setTimeout(ok,ms));let turn=0;
+const pose=c=>{dog.className=c};
+async function act(trick){
+  const w=dog.offsetWidth,W=document.documentElement.clientWidth,a=right?-w:W,b=right?W:-w,m=(W-w)/2,at=x=>({transform:`translateX(${x}px)`}),d=right?1:-1;
+  const go=(x,y)=>{pose('run');return dog.animate([at(x),at(y)],{duration:Math.max(700,Math.abs(y-x)*3.2),fill:'forwards'}).finished};
+  const jump=async(x,y,high)=>{pose('air');dog.animate([at(x),at(y)],{duration:750,fill:'forwards'});
+    await flip.animate([{translate:'0 0',rotate:`${-14*d}deg`,easing:'cubic-bezier(.2,.7,.5,1)'},{translate:`0 -${high}%`,rotate:'0deg',easing:'cubic-bezier(.5,0,.8,.3)'},{translate:'0 0',rotate:`${10*d}deg`}],{duration:750}).finished};
+  flip.style.transform=right?'':'scaleX(-1)';dog.style.visibility='visible';
+  if(trick==='run')await go(a,b);
+  else if(trick==='hops'){const p=[.22,.38,.62,.78].map(k=>a+(b-a)*k);await go(a,p[0]);await jump(p[0],p[1],60);await go(p[1],p[2]);await jump(p[2],p[3],60);await go(p[3],b)}
+  else{
+    const s=m-d*Math.min(w*.8,W*.3);
+    await go(a,s);await jump(s,m,75);
+    pose('');await wait(250);pose('down');await wait(550);
+    pose('down talk');await wait(3000);
+    pose('');await wait(350);await go(m,b);
+  }
+  dog.style.visibility='hidden';pose('');right=!right;
+}
 function run(){
   if(gone)return;
   if(calm.matches||document.hidden||$('host').style.visibility)return setTimeout(run,8000);
-  // Run to the middle, stop to talk, run on.
-  const w=dog.offsetWidth,W=document.documentElement.clientWidth,a=right?-w:W,m=(W-w)/2,b=right?W:-w,at=x=>({transform:`translateX(${x}px)`});
-  const go=(x,y,then)=>{dog.classList.add('run');dog.animate([at(x),at(y)],{duration:Math.max(1300,(W+w)*1.7),fill:'forwards'}).onfinish=then};
-  dog.querySelector('.flip').style.transform=right?'':'scaleX(-1)';dog.style.visibility='visible';
-  go(a,m,()=>{
-    dog.classList.remove('run');dog.classList.add('talk');
-    setTimeout(()=>{dog.classList.remove('talk');go(m,b,()=>{dog.style.visibility='hidden';dog.classList.remove('run');right=!right;setTimeout(run,16000+Math.random()*10000)})},2800);
-  });
+  act(tricks[turn++%tricks.length]).then(()=>setTimeout(run,7000+Math.random()*4000));
 }
 addEventListener('langchange2',()=>{if(!gone)talk()});
 look();setTimeout(run,2500);
