@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קיפיצולי</title>
+<meta name="claude:search" content="Hebrew and English website for Kipitzuli (קיפיצולי), a maker of garage door springs. Visitors open an illustrated garage door and watch its springs unwind, estimate the right spring with a calculator, learn how to measure an old one and prepare an order text to copy. A cutout photo presenter explains each section in a speech bubble while scrolling, and a curly dog runs across the screen now and then. Pink ground, black type, red and black spring cones. Business landing page, torsion spring calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Karantina:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--pink:light-dark(#ffb0cd,#4a1029);--bg:light-dark(#fff,#1f0711);--ink:light-dark(#1c0a12,#ffe6ef);--soft:light-dark(#ffe3ed,#350c1e);--red:#d9142b;--line:light-dark(#1c0a12,#ffe6ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Karantina,Assistant,Arial,sans-serif;font-weight:700;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,9vw,104px)}h2{font-size:clamp(46px,6vw,72px)}h3{font-size:34px}
+p{margin:0;max-width:62ch}a{color:inherit}svg{display:block;width:100%;direction:ltr}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 24px;border:0;border-radius:99px;background:var(--red);color:#fff;font:700 17px Assistant,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#b30d21}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:15px;opacity:.85}
+input,select,textarea{font:16px Assistant,Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;min-height:48px;padding:8px 12px;width:100%}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--red);min-height:44px}
+label{font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+let lang='he';try{if(localStorage.getItem('kipitzuli-lang')==='en')lang='en'}catch{}
+const X=(h,e)=>lang==='en'?e:h;
+const EN={
+"קיפיצולי": "Kipitzuli",
+"ראשי": "Main",
+"מחשבון": "Calculator",
+"הקפיצים": "Springs",
+"מדידה": "Measuring",
+"הזמנה": "Order",
+"הקפיץ שמרים לך את הדלת": "The spring that lifts your door",
+"קיפיצולי מייצרת קפיצים לדלתות גראז׳ לפי מידה: רוחב הדלת, הגובה והמשקל שלה.": "Kipitzuli makes garage door springs to fit your door: its width, height and weight.",
+"איזה קפיץ מתאים לי": "Find my spring",
+"דלת גראז׳ במבט מבפנים, עם שני קפיצי פיתול על ציר מעליה": "A garage door seen from inside, with two torsion springs on a shaft above it",
+"פתיחת הדלת": "Open the door",
+"איזה קפיץ הדלת שלך צריכה": "Which spring your door needs",
+"רוחב הדלת": "Door width",
+"גובה הדלת": "Door height",
+"סוג הדלת": "Door type",
+"פח בודד, ללא בידוד": "Single steel, no insulation",
+"פנל מבודד": "Insulated panel",
+"עץ מלא": "Solid wood",
+"המשקל ידוע לי": "I know the weight",
+"משקל הדלת בק״ג": "Door weight in lb",
+"כמה קפיצים על הציר": "Springs on the shaft",
+"אחד": "One",
+"שניים": "Two",
+"אורך חיים, בפתיחות וסגירות": "Cycle life, in openings",
+"ציור הקפיץ שחושב": "Drawing of the calculated spring",
+"להזמנה עם המידות האלה": "Order with these measurements",
+"הערכה ראשונית, לתוף סטנדרטי של 4 אינץ׳ ולמסילה רגילה. לפני ייצור צריך לשקול את הדלת ולאמת את המידות.": "A first estimate, for a standard 4-inch drum and standard-lift track. Before we make a spring, the door has to be weighed and the measurements confirmed.",
+"מה אנחנו מייצרים": "What we make",
+"ארבע מידות מקפיץ ישן": "Four measurements from an old spring",
+"יש קפיץ שצריך להחליף? אלה הנתונים שמאפשרים לייצר אחד זהה. מודדים רק קפיץ משוחרר, ולא קפיץ שדרוך על הציר.": "Replacing a spring? These are the details needed to make a matching one. Only measure a spring that is fully unwound, never one under tension on the shaft.",
+"קפיץ דרוך יכול לפצוע קשה": "A wound spring can injure you badly",
+"קפיץ פיתול אוגר את כל האנרגיה שמרימה את הדלת. לא משחררים ברגים בקונוס, בתוף או בתושבת המרכזית כשהקפיץ דרוך. החלפה ודריכה הן עבודה לטכנאי דלתות מוסמך.": "A torsion spring stores all the energy that lifts the door. Never loosen screws on the cone, drum or center bracket while the spring is wound. Replacing and winding are jobs for a qualified door technician.",
+"הקפיץ נשבר? לא מפעילים את המנוע ולא עומדים מתחת לדלת. בלי קפיץ, כל המשקל שלה תלוי באוויר.": "Broken spring? Do not run the opener and do not stand under the door. Without a spring, nothing balances its weight.",
+"שאלות נפוצות": "Common questions",
+"איך יודעים שהקפיץ נשבר?": "How do I know the spring is broken?",
+"בדרך כלל נשמע רעש חזק, נראה רווח של כמה סנטימטרים בין הכריכות, והדלת כבדה מאוד או שהמנוע לא מצליח להרים אותה.": "Usually you hear a loud bang, see a gap of an inch or more between the coils, and the door is very heavy or the opener cannot lift it.",
+"קפיץ אחד נשבר. להחליף את שניהם?": "One spring broke. Should I replace both?",
+"כן, מומלץ. שני הקפיצים עבדו אותו מספר פתיחות, ולכן גם השני קרוב לסוף חייו. החלפה יחד גם שומרת על דלת מאוזנת.": "Yes, we recommend it. Both springs have done the same number of openings, so the second is also near the end of its life. Replacing them together also keeps the door balanced.",
+"מה ההבדל בין 10,000 ל־25,000 פתיחות?": "What is the difference between 10,000 and 25,000 openings?",
+"קפיץ לחיים ארוכים בנוי מתיל עבה וארוך יותר, ולכן המתכת מתאמצת פחות בכל פתיחה. בארבע פתיחות ביום, 10,000 פתיחות הן כמעט 7 שנים ו־25,000 הן כ־17 שנים.": "A long-life spring uses thicker, longer wire, so the metal is stressed less at each opening. At four openings a day, 10,000 openings is almost 7 years and 25,000 is about 17.",
+"איך בודקים שהדלת מאוזנת?": "How do I check that the door is balanced?",
+"מנתקים את המנוע כשהדלת סגורה ומרימים ביד עד חצי הגובה. דלת מאוזנת נשארת במקום. אם היא כבדה, נופלת או נראית פגומה, מפסיקים וקוראים לטכנאי. לא מנתקים את המנוע כשהקפיץ שבור.": "With the door closed, disconnect the opener and lift the door halfway by hand. A balanced door stays put. If it is heavy, drops or looks damaged, stop and call a technician. Do not disconnect the opener when a spring is broken.",
+"הזמנת קפיץ": "Order a spring",
+"ממלאים, מעתיקים את הסיכום ושולחים לנו בוואטסאפ או במייל.": "Fill this in, copy the summary and send it to us by WhatsApp or email.",
+"שם": "Name",
+"טלפון": "Phone",
+"עיר": "City",
+"הערות, או מידות של קפיץ ישן": "Notes, or measurements of an old spring",
+"העתקת הסיכום": "Copy summary",
+"טלפון:": "Phone:",
+"מייל:": "Email:",
+"פרטי הקשר לדוגמה בלבד": "Contact details are examples only",
+"קפיצי פיתול": "Torsion springs",
+"יושבים על ציר מעל הדלת ומסובבים אותו. זה הקפיץ הנפוץ בדלתות סקשיונל, בכריכה ימנית או שמאלית.": "They sit on a shaft above the door and turn it. This is the common spring on sectional doors, wound right or left.",
+"קפיצי מתיחה": "Extension springs",
+"נמתחים לצד המסילות כשהדלת יורדת. מתאימים לדלתות קלות. חובה להעביר בתוכם כבל ביטחון, שתופס את הקפיץ אם הוא נשבר.": "They stretch along the tracks as the door comes down, and suit light doors. A safety cable must run through them to catch the spring if it breaks.",
+"קפיצים לדלתות כבדות": "Springs for heavy doors",
+"תיל עבה וקוטר גדול לדלתות של מחסנים, חניונים ומוסכים, שבהן הדלת כבדה ונפתחת הרבה פעמים ביום.": "Thick wire and a large diameter, for warehouses, parking garages and workshops where the door is heavy and opens many times a day.",
+"קונוסים ותושבות": "Cones and brackets",
+"החלקים שמחברים את הקפיץ לציר ולקיר. אדום מסמן בדרך כלל כריכה ימנית, ושחור כריכה שמאלית.": "The parts that join the spring to the shaft and the wall. Red usually marks a right-wound spring, and black a left-wound one.",
+"עובי התיל": "Wire size",
+"מודדים אורך של 10 כריכות צמודות ומחלקים ב־10. כך מקבלים עובי מדויק גם עם סרט מדידה.": "Measure the length of 10 touching coils and divide by 10. This gives an accurate size even with a tape measure.",
+"10 כריכות": "10 coils",
+"קוטר פנימי": "Inside diameter",
+"מודדים את החלל שבתוך הקפיץ, מדופן לדופן. לא כולל את עובי התיל.": "Measure the space inside the spring, wall to wall. Leave out the wire itself.",
+"אורך הקפיץ": "Spring length",
+"מודדים את הסליל כשהוא משוחרר וסגור, מהכריכה הראשונה עד האחרונה, בלי הקונוסים.": "Measure the coil unwound and closed, from the first coil to the last, without the cones.",
+"כיוון הכריכה": "Winding direction",
+"מעמידים את הקפיץ. אם הכריכות מולכם עולות לימין, הכריכה ימנית. אם הן עולות לשמאל, היא שמאלית.": "Stand the spring on end. If the coils facing you rise to the right, it is right-wound. If they rise to the left, it is left-wound.",
+"ימנית": "Right",
+"שמאלית": "Left",
+"אני מעדיף את Zoey": "I prefer Zoey",
+"להציג הסבר על החלק הזה": "Show the explanation for this section",
+"להסתיר את המציג והכלב": "Hide the presenter and the dog",
+"היי, ברוכים הבאים לקיפיצולי. גוללים, ואני מסביר.": "Hi, welcome to Kipitzuli. Scroll, and I will explain.",
+"מכניסים רוחב, גובה וסוג דלת, ומקבלים את מידות הקפיץ.": "Enter the width, height and door type to get the spring size.",
+"אלה הקפיצים שלנו. ברוב הדלתות יש קפיץ פיתול.": "These are our springs. Most doors use a torsion spring.",
+"יש לך קפיץ ישן? ארבע מידות, ואפשר לייצר אחד זהה.": "Got an old spring? Four measurements, and we can make a match.",
+"כאן לא מתקנים לבד. קפיץ דרוך זו עבודה לטכנאי.": "Do not fix this one yourself. A wound spring is a job for a technician.",
+"הדלת כבדה או שנשמע רעש חזק? התשובות כאן.": "Heavy door or a loud bang? The answers are here.",
+"ממלאים פרטים, מעתיקים את הסיכום ושולחים לנו.": "Fill in your details, copy the summary and send it to us."
+};
+</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pink);padding:0 max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
+nav b{font:700 42px/1 Karantina,Arial;margin-inline-end:auto}
+#lang{order:1;min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:99px;background:none;color:inherit;font:600 16px Assistant,Arial,sans-serif;cursor:pointer}#lang:hover{background:var(--ink);color:var(--pink)}
+nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px;align-items:end;padding-top:16px}
+.say{display:grid;gap:20px;justify-items:start;padding-bottom:48px;align-self:center}
+.say p{font-size:19px}
+.scene svg{cursor:pointer}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-block:10px 16px}
+.ctl input{flex:1 1 160px;width:auto}.ctl output{flex:0 0 auto;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr);gap:20px}.say{padding-bottom:0}.scene{margin-inline:calc(-1*max(5vw,16px))}.ctl{padding-inline:max(5vw,16px)}nav a{font-size:16px}nav{gap:0 18px}nav b{flex:1 1 50%}#lang{order:0}}
+</style>
+<header class="hero" data-say="היי, ברוכים הבאים לקיפיצולי. גוללים, ואני מסביר."><div class="in">
+<nav aria-label="ראשי"><b>קיפיצולי</b><button id="lang" type="button" lang="en">English</button><a href="#calc">מחשבון</a><a href="#springs">הקפיצים</a><a href="#measure">מדידה</a><a href="#order">הזמנה</a></nav>
+<div class="top">
+<div class="say">
+<h1>הקפיץ שמרים לך את הדלת</h1>
+<p>קיפיצולי מייצרת קפיצים לדלתות גראז׳ לפי מידה: רוחב הדלת, הגובה והמשקל שלה.</p>
+<a class="btn" href="#calc">איזה קפיץ מתאים לי</a>
+</div>
+<div class="scene">
+<svg id="door" viewBox="0 0 1000 640" role="img" aria-label="דלת גראז׳ במבט מבפנים, עם שני קפיצי פיתול על ציר מעליה"></svg>
+<div class="ctl"><label for="lift">פתיחת הדלת</label><input id="lift" type="range" min="0" max="100" value="58"><output id="liftOut" for="lift"></output></div>
+</div>
+</div>
+</div></header>
+
+<main>
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 56px;margin-top:32px}
+.fields{display:grid;gap:18px;align-content:start}
+.fields label>span[id]{float:inline-end;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0 0 6px}
+.seg{display:flex;gap:8px}.seg label{flex:1;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:48px;padding:4px;border:2px solid var(--line);border-radius:8px;text-align:center;line-height:1.2}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}.seg input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.res{background:var(--pink);padding:clamp(18px,3vw,36px);display:grid;gap:20px;align-content:space-between}
+.res dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 16px;margin:0}
+dt{font-size:15px}dd{margin:0;font:700 clamp(38px,5vw,60px)/1 Karantina,Arial}dd small{font-size:.42em;font-weight:400;margin-inline-start:4px}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.res dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="calc" data-say="מכניסים רוחב, גובה וסוג דלת, ומקבלים את מידות הקפיץ."><div class="in">
+<h2>איזה קפיץ הדלת שלך צריכה</h2>
+<div class="calc">
+<div class="fields">
+<div><label for="w">רוחב הדלת <span id="wO"></span></label><input id="w" type="range" min="2" max="5.5" step="0.1" value="2.5"></div>
+<div><label for="h">גובה הדלת <span id="hO"></span></label><input id="h" type="range" min="1.9" max="3" step="0.05" value="2.15"></div>
+<div><label for="t">סוג הדלת</label><select id="t"><option value="8">פח בודד, ללא בידוד</option><option value="12" selected>פנל מבודד</option><option value="20">עץ מלא</option><option value="0">המשקל ידוע לי</option></select></div>
+<div id="kgBox" hidden><label for="kg">משקל הדלת בק״ג</label><input id="kg" type="number" inputmode="numeric" min="20" max="400" value="80"></div>
+<fieldset><legend>כמה קפיצים על הציר</legend><div class="seg"><label><input type="radio" name="n" id="n1" value="1"><span>אחד</span></label><label><input type="radio" name="n" id="n2" value="2" checked><span>שניים</span></label></div></fieldset>
+<fieldset><legend>אורך חיים, בפתיחות וסגירות</legend><div class="seg"><label><input type="radio" name="c" id="c1" value="10000" checked><span>10,000</span></label><label><input type="radio" name="c" id="c2" value="25000"><span>25,000</span></label><label><input type="radio" name="c" id="c3" value="50000"><span>50,000</span></label></div></fieldset>
+</div>
+<div class="res" aria-live="polite">
+<svg id="pic" viewBox="0 0 700 190" role="img" aria-label="ציור הקפיץ שחושב"></svg>
+<dl id="out"></dl>
+<p id="msg"></p>
+<div><a class="btn" href="#order" id="use">להזמנה עם המידות האלה</a></div>
+<p class="note">הערכה ראשונית, לתוף סטנדרטי של 4 אינץ׳ ולמסילה רגילה. לפני ייצור צריך לשקול את הדלת ולאמת את המידות.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+#springs{background:var(--ink);color:var(--bg)}
+.list{margin-top:28px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 56px;align-items:center;padding-block:28px;border-top:2px solid currentColor}
+.row p{margin-top:8px}
+@media(max-width:680px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="springs" data-say="אלה הקפיצים שלנו. ברוב הדלתות יש קפיץ פיתול."><div class="in"><h2>מה אנחנו מייצרים</h2><div class="list" id="list"></div></div></section>
+
+<style>
+.meas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:32px}
+.meas svg{background:var(--soft);margin-bottom:14px}
+@media(max-width:680px){.meas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="measure" data-say="יש לך קפיץ ישן? ארבע מידות, ואפשר לייצר אחד זהה."><div class="in">
+<h2>ארבע מידות מקפיץ ישן</h2>
+<p style="margin-top:12px">יש קפיץ שצריך להחליף? אלה הנתונים שמאפשרים לייצר אחד זהה. מודדים רק קפיץ משוחרר, ולא קפיץ שדרוך על הציר.</p>
+<div class="meas" id="meas"></div>
+</div></section>
+
+<style>
+.warn{background:var(--red);color:#fff}.warn .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;align-items:center}
+.warn p+p{margin-top:12px}
+@media(max-width:680px){.warn .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band warn" data-say="כאן לא מתקנים לבד. קפיץ דרוך זו עבודה לטכנאי."><div class="in">
+<h2>קפיץ דרוך יכול לפצוע קשה</h2>
+<div><p>קפיץ פיתול אוגר את כל האנרגיה שמרימה את הדלת. לא משחררים ברגים בקונוס, בתוף או בתושבת המרכזית כשהקפיץ דרוך. החלפה ודריכה הן עבודה לטכנאי דלתות מוסמך.</p>
+<p>הקפיץ נשבר? לא מפעילים את המנוע ולא עומדים מתחת לדלת. בלי קפיץ, כל המשקל שלה תלוי באוויר.</p></div>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 56px}
+details{border-top:2px solid var(--line)}details:last-child{border-bottom:2px solid var(--line)}
+summary{min-height:60px;padding:14px 0;font-weight:700;font-size:19px;cursor:pointer}details p{padding-bottom:20px}
+@media(max-width:680px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" data-say="הדלת כבדה או שנשמע רעש חזק? התשובות כאן."><div class="in faq">
+<h2>שאלות נפוצות</h2>
+<div>
+<details open><summary>איך יודעים שהקפיץ נשבר?</summary><p>בדרך כלל נשמע רעש חזק, נראה רווח של כמה סנטימטרים בין הכריכות, והדלת כבדה מאוד או שהמנוע לא מצליח להרים אותה.</p></details>
+<details><summary>קפיץ אחד נשבר. להחליף את שניהם?</summary><p>כן, מומלץ. שני הקפיצים עבדו אותו מספר פתיחות, ולכן גם השני קרוב לסוף חייו. החלפה יחד גם שומרת על דלת מאוזנת.</p></details>
+<details><summary>מה ההבדל בין 10,000 ל־25,000 פתיחות?</summary><p>קפיץ לחיים ארוכים בנוי מתיל עבה וארוך יותר, ולכן המתכת מתאמצת פחות בכל פתיחה. בארבע פתיחות ביום, 10,000 פתיחות הן כמעט 7 שנים ו־25,000 הן כ־17 שנים.</p></details>
+<details><summary>איך בודקים שהדלת מאוזנת?</summary><p>מנתקים את המנוע כשהדלת סגורה ומרימים ביד עד חצי הגובה. דלת מאוזנת נשארת במקום. אם היא כבדה, נופלת או נראית פגומה, מפסיקים וקוראים לטכנאי. לא מנתקים את המנוע כשהקפיץ שבור.</p></details>
+</div>
+</div></section>
+
+<style>
+#order{background:var(--pink)}
+.ord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:28px}
+form{display:grid;gap:16px;align-content:start}
+#sum{white-space:pre-wrap;background:var(--bg);padding:24px;margin:0;font:17px/1.7 Assistant,Arial;min-height:220px;overflow-wrap:anywhere}
+.side{display:grid;gap:16px;align-content:start;justify-items:start}.side #sum{width:100%}
+footer{background:var(--ink);color:var(--bg);padding:32px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center}footer b{font:700 42px/1 Karantina,Arial;margin-inline-end:auto}
+@media(max-width:680px){.ord{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="order" data-say="ממלאים פרטים, מעתיקים את הסיכום ושולחים לנו."><div class="in">
+<h2>הזמנת קפיץ</h2>
+<p style="margin-top:12px">ממלאים, מעתיקים את הסיכום ושולחים לנו בוואטסאפ או במייל.</p>
+<div class="ord">
+<form id="f">
+<div><label for="name">שם</label><input id="name" autocomplete="name"></div>
+<div><label for="phone">טלפון</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+<div><label for="city">עיר</label><input id="city"></div>
+<div><label for="notes">הערות, או מידות של קפיץ ישן</label><textarea id="notes" rows="4"></textarea></div>
+</form>
+<div class="side"><pre id="sum"></pre><button class="btn" id="copy" type="button">העתקת הסיכום</button><p id="ok" role="status"></p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="in"><b>קיפיצולי</b><span>טלפון: <bdi>050-555-0100</bdi></span><span>מייל: <bdi>hello@kipitzuli.example</bdi></span><span class="note">פרטי הקשר לדוגמה בלבד</span></div></footer>
+
+<style>
+footer{padding-bottom:190px}
+#host{position:fixed;left:0;bottom:0;z-index:5;display:flex;align-items:flex-end;pointer-events:none;direction:ltr;max-width:100vw}
+#man{pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;width:clamp(104px,15vw,190px);flex:none;transform-origin:30% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#man img{display:block;width:100%;height:auto}
+#man.duck{transform:translateY(38%) rotate(-5deg)}
+#bub{pointer-events:auto;position:relative;display:flex;align-items:start;gap:4px;max-width:300px;margin:0 12px clamp(48px,7vw,96px) 6px;padding-block:10px;padding-inline:16px 4px;background:#fff;color:#1c0a12;border:2px solid #1c0a12;border-radius:16px;font-weight:600;line-height:1.35;transform-origin:0 100%;transition:transform .25s,opacity .2s}
+#bub::before{content:"";position:absolute;left:-10px;bottom:16px;width:16px;height:16px;background:#fff;border:solid #1c0a12;border-width:0 0 2px 2px;transform:rotate(45deg)}
+#bub p{padding-block:6px}#bub.off{opacity:0;transform:scale(.6);visibility:hidden}
+#bye{flex:none;width:44px;height:44px;margin:-6px 0;border:0;background:none;color:inherit;font:400 26px/1 Arial;cursor:pointer}
+#dog{position:fixed;left:0;top:50%;margin-top:calc(clamp(170px,24vw,300px)*-.4);z-index:6;width:clamp(170px,24vw,300px);aspect-ratio:10/8;pointer-events:none;visibility:hidden}
+#dog img{position:absolute;display:block}
+#dog .b{width:66%;left:8%;top:36%}#dog .h{width:50%;left:49%;top:0;transform-origin:45% 80%}
+#dog .t{width:22%;left:4%;top:25%;transform-origin:85% 95%}
+#dog .l{width:14%;top:61%;transform-origin:50% 8%}
+#dog .far{filter:brightness(.6)}
+#dog.run .in2{animation:hop .42s infinite ease-in-out}#dog.run .l{animation:leg .42s infinite ease-in-out}
+#dog.run .p2{animation-delay:-.07s!important}#dog.run .p3{animation-delay:-.21s!important}#dog.run .p4{animation-delay:-.28s!important}
+#dog.run .h{animation:nod .42s infinite ease-in-out}#dog.run .t{animation:wag .21s infinite alternate ease-in-out}
+.in2{position:absolute;inset:0}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-9%) rotate(-3deg)}}
+@keyframes leg{0%,100%{transform:rotate(42deg)}50%{transform:rotate(-42deg)}}
+@keyframes nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+html[dir=ltr] h1{font-size:clamp(54px,7vw,84px)}
+.flip{position:absolute;inset:0}
+#woof{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);width:max-content;max-width:80vw;margin:0;padding:10px 18px;background:#fff;color:#1c0a12;border:2px solid #1c0a12;border-radius:16px;font-weight:700;font-size:19px;visibility:hidden}
+#woof::after{content:"";position:absolute;bottom:-10px;left:calc(50% - 8px);width:16px;height:16px;background:#fff;border:solid #1c0a12;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#dog.talk #woof{visibility:visible}
+html[dir=rtl] #bub{direction:rtl}
+html[dir=ltr] #host{left:auto;right:0;flex-direction:row-reverse}html[dir=ltr] #man img{transform:scaleX(-1)}html[dir=ltr] #man{transform-origin:70% 100%}
+html[dir=ltr] #bub{margin-inline:12px 6px;transform-origin:100% 100%}html[dir=ltr] #bub::before{left:auto;right:-10px;border-width:2px 2px 0 0}
+@media(max-width:600px){#bub{font-size:15px;max-width:none}}
+</style>
+<div id="host"><button id="man" type="button" aria-label="להציג הסבר על החלק הזה"><img src="man.webp" alt="" width="520" height="635"></button><div id="bub" class="off"><p id="say" role="status"></p><button id="bye" type="button" aria-label="להסתיר את המציג והכלב">×</button></div></div>
+<div id="dog" aria-hidden="true"><p id="woof">אני מעדיף את Zoey</p><div class="flip"><div class="in2"><img class="t" src="dog-tail.webp" alt=""><img class="l far p2" style="left:17%" src="dog-leg.webp" alt=""><img class="l far p4" style="left:57%" src="dog-leg.webp" alt=""><img class="b" src="dog-body.webp" alt=""><img class="l" style="left:11%" src="dog-leg.webp" alt=""><img class="l p3" style="left:51%" src="dog-leg.webp" alt=""><img class="h" src="dog-head.webp" alt=""></div></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),man=$('man'),bub=$('bub'),dog=$('dog'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const parts=[...document.querySelectorAll('[data-say]')];let now=null,hide,still,last=scrollY,gone=false,right=true;
+function talk(){$('say').textContent=X(now.dataset.say,EN[now.dataset.say]);bub.classList.remove('off');clearTimeout(hide);hide=setTimeout(()=>bub.classList.add('off'),6000)}
+function look(){
+  const y=innerHeight*.5,p=parts.filter(e=>e.getBoundingClientRect().top<=y).pop()||parts[0];
+  if(p===now)return;const first=!now;now=p;
+  if(first||calm.matches)return talk();
+  bub.classList.add('off');man.classList.add('duck');setTimeout(()=>{man.classList.remove('duck');man.style.transform='';talk()},260);
+}
+addEventListener('scroll',()=>{
+  if(gone)return;look();
+  if(!calm.matches&&!man.classList.contains('duck')){const v=Math.max(-9,Math.min(9,(scrollY-last)*.25));man.style.transform=`rotate(${v}deg)`;clearTimeout(still);still=setTimeout(()=>man.style.transform='',90)}
+  last=scrollY;
+},{passive:true});
+man.addEventListener('click',talk);
+$('bye').addEventListener('click',()=>{gone=true;$('host').hidden=dog.hidden=true;$('host').style.display=dog.style.display='none'});
+// Step aside while someone types, so the phone keyboard leaves room for the field.
+const typing=e=>e.target.matches('textarea,input:not([type=range]):not([type=radio])');
+addEventListener('focusin',e=>{if(!gone&&typing(e))$('host').style.visibility='hidden'});
+addEventListener('focusout',()=>{$('host').style.visibility=''});
+function run(){
+  if(gone)return;
+  if(calm.matches||document.hidden||$('host').style.visibility)return setTimeout(run,8000);
+  // Run to the middle, stop to talk, run on.
+  const w=dog.offsetWidth,W=document.documentElement.clientWidth,a=right?-w:W,m=(W-w)/2,b=right?W:-w,at=x=>({transform:`translateX(${x}px)`});
+  const go=(x,y,then)=>{dog.classList.add('run');dog.animate([at(x),at(y)],{duration:Math.max(1300,(W+w)*1.7),fill:'forwards'}).onfinish=then};
+  dog.querySelector('.flip').style.transform=right?'':'scaleX(-1)';dog.style.visibility='visible';
+  go(a,m,()=>{
+    dog.classList.remove('run');dog.classList.add('talk');
+    setTimeout(()=>{dog.classList.remove('talk');go(m,b,()=>{dog.style.visibility='hidden';dog.classList.remove('run');right=!right;setTimeout(run,16000+Math.random()*10000)})},2800);
+  });
+}
+addEventListener('langchange2',()=>{if(!gone)talk()});
+look();setTimeout(run,2500);
+}
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i), INK='#1c0a12', RED='#d9142b';
+let gid=0;
+// Spring lying on its side. dir 1 = right wound, -1 = left wound.
+function coil(x,y,len,r,n,dir=1,ph=0){
+  const id='g'+(++gid),p=len/n,s=Math.min(p*.9,r*.5)*dir;let a='';
+  for(let i=0;i<n;i++){const c=x+((i+ph%1+1)%n+.5)*p;a+=`M${(c-s/2).toFixed(1)} ${y-r}L${(c+s/2).toFixed(1)} ${y+r}`}
+  return `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y-r}" y2="${y+r}"><stop stop-color="#7d8792"/><stop offset=".28" stop-color="#f4f7fa"/><stop offset=".6" stop-color="#98a3af"/><stop offset="1" stop-color="#434b55"/></linearGradient></defs><rect x="${x+p*.6}" y="${y-r*.9}" width="${len-p*1.2}" height="${r*1.8}" fill="#2b2f36"/><path d="${a}" stroke="url(#${id})" stroke-width="${(p*.8).toFixed(1)}" stroke-linecap="round" fill="none"/>`;
+}
+const cone=(x,y,r,c,d)=>`<path d="M${x} ${y-r*1.08}h${d*r*.5}l${d*r*.75} ${r*.42}v${r*1.32}l${-d*r*.75} ${r*.42}h${-d*r*.5}z" fill="${c}"/><path d="M${x} ${y-r*.75}h${d*r*.5}l${d*r*.75} ${r*.32}" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/>`;
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Assistant,Arial" font-weight="700" font-size="24" fill="currentColor" direction="rtl" ${o}>${t}</text>`;
+
+/* hero door */
+let pos=58,anim;
+function door(){
+  gid=0;const p=pos/100,top=205,H=395,up=p*(H-34),turns=7.4-6.7*p,grow=18*(1-p),L=212+grow,ph=turns-Math.floor(turns);
+  let pan='';for(let i=0;i<4;i++){const y=top+i*H/4-up;pan+=`<g transform="translate(150 ${y.toFixed(1)})"><rect width="700" height="${H/4}" fill="#f6f1ec"/><rect y="${H/4-7}" width="700" height="7" fill="#b9a9ac"/><rect width="700" height="4" fill="#fff"/>${[0,1,2,3].map(k=>`<rect x="${24+k*168}" y="20" width="148" height="54" fill="#e6dad9"/><path d="M${24+k*168} 74V20h148" stroke="#bfaeb1" stroke-width="4" fill="none"/>`).join('')}</g>`}
+  const by=top+H-up;
+  $('door').innerHTML=`<defs><clipPath id="op"><rect x="150" y="${top}" width="700" height="${H}"/></clipPath><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#59c3ee"/><stop offset="1" stop-color="#d6f3fb"/></linearGradient><linearGradient id="bar" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e9edf1"/><stop offset="1" stop-color="#6f7983"/></linearGradient></defs>
+  <rect width="1000" height="640" fill="#ef6f9f"/><path d="M0 0H1000V70L0 40z" fill="#d95488"/><rect y="600" width="1000" height="40" fill="#8f2f55"/>
+  <g clip-path="url(#op)"><rect x="150" y="${top}" width="700" height="${H}" fill="url(#sky)"/><circle cx="715" cy="290" r="38" fill="#fff3b0"/>
+  <path d="M150 450Q300 370 470 430T850 400V520H150z" fill="#8cc7a1"/><path d="M150 490Q400 440 850 480V600H150z" fill="#4f9d74"/>
+  <path d="M400 478h200l170 122H230z" fill="#cfc6cc"/>
+  <g transform="translate(500 508)"><ellipse cy="74" rx="150" ry="13" fill="#8d838b"/><rect x="-122" y="38" width="38" height="38" rx="8" fill="#1c0a12"/><rect x="84" y="38" width="38" height="38" rx="8" fill="#1c0a12"/><path d="M-92-12Q-78-72-54-76H54Q78-72 92-12z" fill="#b01024"/><path d="M-76-14Q-66-60-48-64H48Q66-60 76-14z" fill="#bfe6f3"/><path d="M-76-14Q-66-60-48-64H-8L-34-14z" fill="#e6f7fb"/><path d="M-136 52V8Q-134-16-104-16H104Q134-16 136 8V52Q136 60 126 60H-126Q-136 60-136 52z" fill="#d9142b"/><path d="M-128 2Q-124-10-104-10H104Q124-10 128 2z" fill="#f04a5c"/><circle cx="-100" cy="18" r="16" fill="#fff6d2"/><circle cx="100" cy="18" r="16" fill="#fff6d2"/><rect x="-58" y="10" width="116" height="18" rx="9" fill="#5e0a17"/><rect x="-36" y="36" width="72" height="17" rx="3" fill="#fff"/></g>
+  <rect x="150" y="${by}" width="700" height="${Math.max(0,top+H-by)}" fill="none"/>${pan}<rect x="150" y="${by-8}" width="700" height="10" fill="#2b2f36"/></g>
+  <path d="M150 600V${top}H850V600" fill="none" stroke="#b83a6c" stroke-width="10"/>
+  <rect x="126" y="170" width="13" height="430" fill="url(#bar)"/><rect x="861" y="170" width="13" height="430" fill="url(#bar)"/>
+  <path d="M146 118V${by-4}M854 118V${by-4}" stroke="#2b2f36" stroke-width="3.5"/>
+  <rect x="80" y="112" width="840" height="13" fill="url(#bar)"/>
+  ${[112,854].map(x=>`<rect x="${x}" y="80" width="34" height="77" rx="5" fill="#aab3bc"/><rect x="${x+8}" y="84" width="4" height="69" fill="#6f7983"/><rect x="${x+20}" y="84" width="4" height="69" fill="#6f7983"/>`).join('')}
+  <path d="M478 66h44v104h-44z" fill="#4b535d"/><circle cx="500" cy="82" r="6" fill="#dfe4e9"/><circle cx="500" cy="154" r="6" fill="#dfe4e9"/>
+  ${coil(478-L,118.5,L,37,22,1,ph)}${coil(522,118.5,L,37,22,-1,-ph)}${cone(478-L,118.5,37,RED,-1)}${cone(522+L,118.5,37,INK,1)}`;
+  $('liftOut').textContent=X(`${turns.toFixed(1)} סיבובי דריכה בקפיץ`,`${turns.toFixed(1)} turns on the spring`);
+}
+$('lift').addEventListener('input',e=>{cancelAnimationFrame(anim);pos=+e.target.value;door()});
+$('door').addEventListener('click',()=>{cancelAnimationFrame(anim);const a=pos,b=pos>50?0:100,t0=performance.now(),d=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1600;
+  (function f(t){const k=Math.min(1,Math.max(0,(t-t0)/d)),e=k*k*(3-2*k);pos=a+(b-a)*e;$('lift').value=pos;door();if(k<1)anim=requestAnimationFrame(f)})(t0)});
+door();
+
+/* calculator: 4in drum, rate = E d^4 / (10.8 D N), bending stress = 32M / (pi d^3) */
+const WIRE=[.192,.207,.218,.225,.234,.243,.25,.262,.273,.283,.295,.306,.319,.331,.343,.362,.375],MAXS={10000:242e3,25000:200e3,50000:175e3};
+function size(kg,h,w,n,cyc){
+  const lb=kg*2.2046,turns=h*39.37/(Math.PI*4)+.75,M=lb*2/n,R=M/turns,max=(w*39.37-10)/n;
+  for(const id of[2,2.625,3.75])for(const d of WIRE){
+    if(32*M/(Math.PI*d**3)>MAXS[cyc])continue;
+    const N=28.5e6*d**4/(10.8*(id+d)*R),len=(N+5)*d;
+    if(len<=max&&N>20)return{d:d*25.4,id:id*25.4,len:len*2.54,turns,coils:Math.round(N+5)};
+  }
+}
+let spec='';
+const ft=m=>{const i=Math.round(m*39.37);return `${Math.floor(i/12)} ft ${i%12} in`},LB=2.2046,num=v=>v.toLocaleString('en');
+const pick=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+function calc(){
+  const w=+$('w').value,h=+$('h').value,t=+$('t').value,n=pick('n'),c=pick('c');
+  $('wO').textContent=X(w.toFixed(1)+' מ׳',ft(w));$('hO').textContent=X(h.toFixed(2)+' מ׳',ft(h));$('kgBox').hidden=t>0;
+  const kg=t?Math.round(w*h*t):+$('kg').value/X(1,LB),s=kg>=20&&kg<=400?size(kg,h,w,n,c):null;
+  const base=`דלת: ${w.toFixed(1)} × ${h.toFixed(2)} מ׳, ${Math.round(kg)} ק״ג${t?' (משוער)':''}`,baseE=`Door: ${ft(w)} × ${ft(h)}, ${Math.round(kg*LB)} lb${t?' (estimated)':''}`;
+  $('out').hidden=!s;
+  if(!s){$('pic').innerHTML='';$('msg').textContent=kg<20||kg>400?X('המחשבון מתאים לדלתות במשקל 20 עד 400 ק״ג.','The calculator covers doors from 45 to 880 lb.'):n==1?X('קפיץ אחד לא מספיק לדלת הזאת. כדאי לבחור שניים.','One spring is not enough for this door. Choose two.'):X('לדלת הזאת צריך תכנון אישי. שלחו לנו את המידות.','This door needs a custom design. Send us the measurements.');spec=X(base+'\nקפיץ: נדרש תכנון אישי',baseE+'\nSpring: custom design needed');sum();return}
+  const O=X([['עובי תיל',s.d.toFixed(1),'מ״מ'],['קוטר פנימי',Math.round(s.id),'מ״מ'],['אורך הקפיץ',Math.round(s.len),'ס״מ'],['דריכה',s.turns.toFixed(1),'סיבובים'],['משקל הדלת',Math.round(kg),'ק״ג'],['כמות',n,n>1?'קפיצים':'קפיץ']],[['Wire size',(s.d/25.4).toFixed(3),'in'],['Inside diameter',+(s.id/25.4).toFixed(3),'in'],['Spring length',(s.len/2.54).toFixed(1),'in'],['Winding',s.turns.toFixed(1),'turns'],['Door weight',Math.round(kg*LB),'lb'],['Quantity',n,n>1?'springs':'spring']]);
+  $('out').innerHTML=O.map(o=>`<div><dt>${o[0]}</dt><dd>${o[1]}<small>${o[2]}</small></dd></div>`).join('');
+  $('msg').textContent=X(`בארבע פתיחות ביום, קפיץ כזה אמור להחזיק כ־${Math.round(c/1460)} שנים.`,`At four openings a day, this spring should last about ${Math.round(c/1460)} years.`);
+  const k=Math.min(5.6,560/s.len),L=s.len*k,r=Math.max(16,Math.min(70,(s.id/2+s.d)/10*k*1.6)),x=350-L/2;gid=900;
+  $('pic').innerHTML=`<g color="var(--ink)">${coil(x,75,L,r,Math.min(70,Math.round(s.coils*.6)),1)}${cone(x,75,r,RED,-1)}${cone(x+L,75,r,RED,1)}<path d="M${x} 152v16M${x+L} 152v16M${x} 160h${L/2-60}M${x+L} 160h${60-L/2}" stroke="currentColor" stroke-width="2.5"/>${T(350,168,X(Math.round(s.len)+' ס״מ',(s.len/2.54).toFixed(1)+' in'),X('','style="direction:ltr"'))}</g>`;
+  spec=`${base}\nקפיצי פיתול: ${n} יח׳\nעובי תיל: ${s.d.toFixed(1)} מ״מ\nקוטר פנימי: ${Math.round(s.id)} מ״מ\nאורך: ${Math.round(s.len)} ס״מ\nאורך חיים: ${num(c)} פתיחות`;
+  if(lang==='en')spec=`${baseE}\nTorsion springs: ${n}\nWire size: ${(s.d/25.4).toFixed(3)} in\nInside diameter: ${+(s.id/25.4).toFixed(3)} in\nLength: ${(s.len/2.54).toFixed(1)} in\nCycle life: ${num(c)} openings`;sum();
+}
+function sum(){const v=i=>$(i).value.trim();$('sum').textContent=[X('הזמנת קפיץ מקיפיצולי','Spring order for Kipitzuli'),v('name')&&X('שם: ','Name: ')+v('name'),v('phone')&&X('טלפון: ','Phone: ')+v('phone'),v('city')&&X('עיר: ','City: ')+v('city'),spec,v('notes')&&X('הערות: ','Notes: ')+v('notes')].filter(Boolean).join('\n');$('ok').textContent=''}
+$('calc').addEventListener('input',calc);$('f').addEventListener('input',sum);$('f').addEventListener('submit',e=>e.preventDefault());
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('ok').textContent=X('הסיכום הועתק. אפשר להדביק אותו בהודעה.','Summary copied. Paste it into a message.')}catch{getSelection().selectAllChildren($('sum'));$('ok').textContent=X('הטקסט מסומן. לוחצים עליו ובוחרים העתקה.','The text is selected. Press it and choose Copy.')}});
+calc();
+addEventListener('langchange2',()=>{const k=$('kg');k.min=X(20,45);k.max=X(400,880);k.value=Math.round(k.value*X(1/LB,LB));door();calc()});
+
+/* products */
+const shaft=`<rect x="20" y="69" width="660" height="12" fill="#c3cad1"/>`;
+const P=[
+['קפיצי פיתול','יושבים על ציר מעל הדלת ומסובבים אותו. זה הקפיץ הנפוץ בדלתות סקשיונל, בכריכה ימנית או שמאלית.',()=>shaft+coil(130,75,440,38,40)+cone(130,75,38,RED,-1)+cone(570,75,38,RED,1)],
+['קפיצי מתיחה','נמתחים לצד המסילות כשהדלת יורדת. מתאימים לדלתות קלות. חובה להעביר בתוכם כבל ביטחון, שתופס את הקפיץ אם הוא נשבר.',()=>`<path d="M20 75H680" stroke="#d9142b" stroke-width="5"/>`+coil(130,75,440,24,56)+`<path d="M130 75h-22a22 22 0 1 1 0-1M570 75h22a22 22 0 1 0 0-1" fill="none" stroke="#c3cad1" stroke-width="10"/>`],
+['קפיצים לדלתות כבדות','תיל עבה וקוטר גדול לדלתות של מחסנים, חניונים ומוסכים, שבהן הדלת כבדה ונפתחת הרבה פעמים ביום.',()=>shaft+coil(110,75,480,62,22)+cone(110,75,62,'#8a93a0',-1)+cone(590,75,62,'#8a93a0',1)],
+['קונוסים ותושבות','החלקים שמחברים את הקפיץ לציר ולקיר. אדום מסמן בדרך כלל כריכה ימנית, ושחור כריכה שמאלית.',()=>shaft+cone(190,75,46,RED,-1)+`<path d="M310 12h80v126h-80z" fill="#98a3af"/><circle cx="350" cy="75" r="27" fill="#2b2f36"/><circle cx="350" cy="29" r="8" fill="#2b2f36"/><circle cx="350" cy="121" r="8" fill="#2b2f36"/>`+`<g stroke="#98a3af" stroke-width="3">${cone(510,75,46,'#2b2f36',1)}</g>`]];
+gid=1000;
+$('list').innerHTML=P.map(p=>`<div class="row"><div><h3>${p[0]}</h3><p>${p[1]}</p></div><svg viewBox="0 0 700 150" aria-hidden="true">${p[2]()}</svg></div>`).join('');
+
+/* measuring */
+gid=2000;const S='stroke="#d9142b" stroke-width="5" fill="none"';
+const Q=[
+['עובי התיל','מודדים אורך של 10 כריכות צמודות ומחלקים ב־10. כך מקבלים עובי מדויק גם עם סרט מדידה.',coil(60,110,480,50,20)+`<path d="M180 40v22M420 40v22M180 51h240" ${S}/>`+T(300,32,'10 כריכות')],
+['קוטר פנימי','מודדים את החלל שבתוך הקפיץ, מדופן לדופן. לא כולל את עובי התיל.',`<circle cx="300" cy="104" r="72" fill="none" stroke="#7d8792" stroke-width="20"/><circle cx="300" cy="104" r="75" fill="none" stroke="#dfe5eb" stroke-width="5"/><path d="M238 104H362M238 92v24M362 92v24" ${S}/>`],
+['אורך הקפיץ','מודדים את הסליל כשהוא משוחרר וסגור, מהכריכה הראשונה עד האחרונה, בלי הקונוסים.',coil(120,86,360,42,30)+cone(120,86,42,RED,-1)+cone(480,86,42,RED,1)+`<path d="M120 148v22M480 148v22M120 159h360" ${S}/>`],
+['כיוון הכריכה','מעמידים את הקפיץ. אם הכריכות מולכם עולות לימין, הכריכה ימנית. אם הן עולות לשמאל, היא שמאלית.',`<g transform="translate(180 90) rotate(-90)">${coil(-70,0,140,38,9,1)}</g><g transform="translate(420 90) rotate(-90)">${coil(-70,0,140,38,9,-1)}</g>`+T(180,190,'ימנית')+T(420,190,'שמאלית')]];
+$('meas').innerHTML=Q.map(q=>`<div><svg viewBox="0 0 600 205" aria-hidden="true">${q[2]}</svg><h3>${q[0]}</h3><p>${q[1]}</p></div>`).join('');
+}
+</script>
+<script>
+{
+// Every fixed Hebrew string on the page, paired with its English from EN.
+const live='#out,#sum,#msg,#say,#pic,#ok,#liftOut,#wO,#hO,#lang,script,style',spots=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(EN[k]&&!n.parentElement.closest(live))spots.push([n,k,n.data])}
+const labels=[...document.querySelectorAll('[aria-label]')].map(e=>[e,e.getAttribute('aria-label')]),b=document.getElementById('lang');
+function show(){
+  const d=document.documentElement;d.lang=lang;d.dir=X('rtl','ltr');document.title=X('קיפיצולי','Kipitzuli');
+  for(const[n,k,o]of spots)n.data=X(o,o.replace(k,()=>EN[k]));
+  for(const[e,k]of labels)e.setAttribute('aria-label',X(k,EN[k]||k));
+  b.textContent=X('English','עברית');b.lang=X('en','he');
+  dispatchEvent(new Event('langchange2'));
+}
+b.addEventListener('click',()=>{lang=X('en','he');try{localStorage.setItem('kipitzuli-lang',lang)}catch{}show()});
+if(lang==='en')show();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
